@@ -80,10 +80,15 @@ public class DatabaseDemoApp {
         String sql = """
                     SELECT 
                         customerID,
+                        contactName,
                         companyName,
+                        city,
+                        country,
                         phone 
                     FROM 
                       customers
+                      
+                     ORDER BY country
                 """;
 
         try (   //prepared statement
