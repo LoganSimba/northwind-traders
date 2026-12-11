@@ -142,12 +142,12 @@ public class DatabaseDemoApp {
         //prompt to ask user for produts based on the category ID
         System.out.println("What category ID do you want to display products for ?");
         int filmId = scanner.nextInt();//store the answer
-
+        //string query stored in the sql
         String sql = """
                      SELECT
                          productID,
                          productName,
-                         unitPrice
+                         unitsInStock
                      FROM
                          products
                      WHERE
