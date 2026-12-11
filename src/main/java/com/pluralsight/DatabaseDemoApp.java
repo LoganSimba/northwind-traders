@@ -50,7 +50,8 @@ public class DatabaseDemoApp {
                     SELECT 
                         productID,
                         productName,
-                        unitPrice 
+                        unitPrice,
+                        unitsInStock 
                     FROM 
                       products
                 """;
@@ -91,7 +92,9 @@ public class DatabaseDemoApp {
             }
 
             //print an empty line to make the results prettier
+            System.out.println("--------------");
             System.out.println();
+
 
         }
 
