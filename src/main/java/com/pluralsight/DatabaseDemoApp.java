@@ -147,6 +147,7 @@ public class DatabaseDemoApp {
                      SELECT
                          productID,
                          productName,
+                         unitPrice,
                          unitsInStock
                      FROM
                          products
