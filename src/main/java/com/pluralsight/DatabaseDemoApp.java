@@ -31,6 +31,7 @@ public class DatabaseDemoApp {
                 switch (scanner.nextInt()) {
                     case 1 -> displayAllFilms(connection);
                     case 2 -> displayAllCustomers(connection);
+                    case 3 -> displayAllCategories(connection);
                     case 0 -> {
 
                         System.out.println("Bye bye!");
@@ -101,10 +102,40 @@ public class DatabaseDemoApp {
             printResults(resultSet);
 
         } catch (SQLException e) {
-            System.out.println("Can't get all the films: " + e.getMessage());
+            System.out.println("Can't get all the customers: " + e.getMessage());
         }
 
     }
+
+    //method to display categories
+    public static void displayAllCategories(Connection connection) {
+        //sql query to get all the categories
+        String sql = """
+                    SELECT 
+                        categoryID,
+                        categoryName,
+                        description
+                    FROM 
+                      categories
+                    ORDER BY categoryID
+                    
+                """;
+
+        try (   //prepared statement
+                PreparedStatement stmt = connection.prepareStatement(sql);
+                ResultSet resultSet = stmt.executeQuery();
+        ) {
+
+            //print results
+            printResults(resultSet);
+
+        } catch (SQLException e) {
+            System.out.println("Can't get all the categories: " + e.getMessage());
+        }
+
+    }
+
+
 
 
 
