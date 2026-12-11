@@ -24,10 +24,12 @@ public class DatabaseDemoApp {
                 System.out.println("""
                         What do you want to do?
                             1)Display All Films
+                            2)Display All Customers
                             0)Exit the dang old app
                         """);
                 switch (scanner.nextInt()) {
                     case 1 -> displayAllFilms(connection);
+                    case 2 -> displayAllCustomers(connection);
                     case 0 -> {
 
                         System.out.println("Bye bye!");
@@ -45,7 +47,7 @@ public class DatabaseDemoApp {
 
     //method to display all films
     public static void displayAllFilms(Connection connection) {
-        //sql query to get the products and store it in a variable
+        //sql query to get all products details
         String sql = """
                     SELECT 
                         productID,
@@ -69,6 +71,35 @@ public class DatabaseDemoApp {
         }
 
     }
+
+
+
+    //method to display all films
+    public static void displayAllCustomers(Connection connection) {
+        //sql query to get all customers and their information
+        String sql = """
+                    SELECT 
+                        customerID,
+                        companyName,
+                        phone 
+                    FROM 
+                      customers
+                """;
+
+        try (   //prepared statement
+                PreparedStatement stmt = connection.prepareStatement(sql);
+                ResultSet resultSet = stmt.executeQuery();
+        ) {
+
+            //print results
+            printResults(resultSet);
+
+        } catch (SQLException e) {
+            System.out.println("Can't get all the films: " + e.getMessage());
+        }
+
+    }
+
 
 
     //this method will be used in the displayMethods to actually print the results to the screen
