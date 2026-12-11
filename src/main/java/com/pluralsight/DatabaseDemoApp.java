@@ -26,12 +26,14 @@ public class DatabaseDemoApp {
                             1)Display All Films
                             2)Display All Customers
                             3)Display All categories
+                            4)Display All products in a specific category ID
                             0)Exit the dang old app
                         """);
                 switch (scanner.nextInt()) {
                     case 1 -> displayAllFilms(connection);
                     case 2 -> displayAllCustomers(connection);
                     case 3 -> displayAllCategories(connection);
+                    case 4 -> displayCategoryByID(connection, scanner);
                     case 0 -> {
 
                         System.out.println("Bye bye!");
@@ -75,7 +77,6 @@ public class DatabaseDemoApp {
     }
 
 
-
     //method to display all films
     public static void displayAllCustomers(Connection connection) {
         //sql query to get all customers and their information
@@ -89,7 +90,7 @@ public class DatabaseDemoApp {
                         phone 
                     FROM 
                       customers
-                      
+                
                      ORDER BY country
                 """;
 
@@ -118,7 +119,7 @@ public class DatabaseDemoApp {
                     FROM 
                       categories
                     ORDER BY categoryID
-                    
+                
                 """;
 
         try (   //prepared statement
@@ -136,7 +137,47 @@ public class DatabaseDemoApp {
     }
 
 
+    //method to display by categoryID
+    public static void displayCategoryByID(Connection connection, Scanner scanner) {
+        //prompt to ask user for produts based on the category ID
+        System.out.println("What category ID do you want to display products for ?");
+        int filmId = scanner.nextInt();//store the answer
 
+        String sql = """
+                     SELECT
+                         productID,
+                         productName,
+                         unitPrice
+                     FROM
+                         products
+                     WHERE
+                         categoryID = ?
+                     ORDER BY productID;
+                """;
+
+        try (
+                PreparedStatement stmt = connection.prepareStatement(sql);
+
+        ) {
+
+            //replace the ? in a safe way to avoid sql injection attacks
+            stmt.setInt(1, filmId);
+
+            try (
+                    ResultSet resultSet = stmt.executeQuery();
+            ) {
+
+                printResults(resultSet);
+
+            } catch (SQLException e) {
+                throw new RuntimeException(e);
+            }
+
+        } catch (SQLException e) {// catch the sql exception and print the message
+            System.out.println("Can't get the film by id: " + e.getMessage());
+        }
+
+    }
 
 
     //this method will be used in the displayMethods to actually print the results to the screen
