@@ -25,6 +25,7 @@ public class DatabaseDemoApp {
                         What do you want to do?
                             1)Display All Films
                             2)Display All Customers
+                            3)Display All categories
                             0)Exit the dang old app
                         """);
                 switch (scanner.nextInt()) {
